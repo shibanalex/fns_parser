@@ -14,19 +14,19 @@ async def main():
 
     search_string = "Иванов Иван"
     print(f"Запуск поиска по строке: '{search_string}'")
-    print("Ждем данные с сайта ФНС (это может занять 5-15 секунд)...")
+    print("Ждем данные с сайта ФНС..")
     
     
     result = await service.execute_search(search_string)
     
-    print("\n=== РЕЗУЛЬТАТ ===")
+    print("\nРЕЗУЛЬТАТ=")
     if result.response.success:
         print(f"Успешно! Найдено объектов: {result.response.total}")
         print(f"Время выполнения: {result.response.duration} сек.")
         
         
         flat_results = service.flatten_results(result)
-        print("\nПервые 3 записи (связки директор-компания):")
+        print("\nПервые 3 записи:")
         
         
         print(json.dumps(flat_results[:3], indent=2, ensure_ascii=False))
