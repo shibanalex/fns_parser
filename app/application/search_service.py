@@ -14,7 +14,7 @@ class SearchService:
         self.timeout_seconds = 28.0  
 
     async def execute_search(self, search_string: str) -> FullSearchResponse:
-        """Оркестрирует процесс поиска: замеряет время, контролирует таймауты."""
+        """Оркестрирует процесс поиска, замеряет время, контролирует таймауты."""
         start_time = time.time()
         
         try:
@@ -73,7 +73,6 @@ class SearchService:
         
         
     def flatten_results(self, response: FullSearchResponse) -> list:
-        """Превращает список директоров с массивами компаний в плоский список пар."""
         flat_list = []
         if not response.response.entities:
             return flat_list
